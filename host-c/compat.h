@@ -36,6 +36,7 @@ static inline int is_sock_wouldblock(void) {
 #else
 
 #include <arpa/inet.h>
+#include <errno.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <sys/socket.h>
