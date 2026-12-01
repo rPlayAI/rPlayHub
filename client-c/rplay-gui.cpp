@@ -48,6 +48,9 @@ extern "C" {
 #include <nlohmann/json.hpp>
 
 #include <algorithm>
+#ifndef _WIN32
+#include <netinet/in.h>
+#endif
 #include <atomic>
 #include <cctype>
 #include <cfloat>
@@ -4461,12 +4464,12 @@ int main(int argc, char **argv)
     if (dm.w > 0 && init_w > dm.w - 80) init_w = dm.w - 80;
     if (dm.h > 0 && init_h > dm.h - 80) init_h = dm.h - 80;
     Uint32 win_flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI;
+    const std::string argb_vis = g_system_titlebar ? "" : rplayhub::argbVisualId();
 #ifndef _WIN32
     if (!g_system_titlebar && !argb_vis.empty()) win_flags |= SDL_WINDOW_OPENGL;
 #endif
     if (!g_system_titlebar) win_flags |= SDL_WINDOW_BORDERLESS;
 
-    const std::string argb_vis = g_system_titlebar ? "" : rplayhub::argbVisualId();
     for (int attempt = 0; attempt < 2 && !g_ren; attempt++) {
         bool try_argb = (attempt == 0 && !argb_vis.empty());
         if (attempt == 1 && argb_vis.empty()) break;
